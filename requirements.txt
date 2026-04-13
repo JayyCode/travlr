@@ -1,0 +1,24 @@
+Requirements
+============
+
+Backend (Node/Express)
+- Node.js LTS
+- npm
+- MongoDB server or MongoDB Atlas connection string
+- Environment variable: MONGODB_URI (required)
+- Environment variable: PORT (optional)
+
+Frontend (Expo)
+- Node.js LTS
+- npm
+- Expo CLI via `npx expo`
+- Android Studio (Android) or Xcode (iOS) for a simulator
+- Expo Go app (optional)
+
+Run (Backend)
+- npm install
+- npm start
+
+Run (Frontend, inside Expo app folder)
+- npm install
+- npx expo start
