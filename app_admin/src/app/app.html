@@ -1,0 +1,19 @@
+<div class="shell">
+  <nav class="navbar navbar-expand-lg navbar-dark shell-nav">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" routerLink="/trips">{{ title }}</a>
+      @if (isAuthenticated()) {
+        <div class="d-flex align-items-center gap-3 ms-auto">
+          <a class="nav-link text-white-50" routerLink="/trips" routerLinkActive="active">Trips</a>
+          <a class="btn btn-sm btn-outline-light" routerLink="/trips/new">Add Trip</a>
+          <span class="text-white-50 small">Signed in as {{ currentUser()?.name }}</span>
+          <button class="btn btn-sm btn-light" type="button" (click)="logout()">Logout</button>
+        </div>
+      }
+    </div>
+  </nav>
+
+  <main class="container shell-body">
+    <router-outlet />
+  </main>
+</div>

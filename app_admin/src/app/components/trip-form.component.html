@@ -1,0 +1,56 @@
+<form [formGroup]="tripForm" (ngSubmit)="submit()" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label" for="code">Trip code</label>
+    <input id="code" class="form-control" type="text" formControlName="code" />
+  </div>
+
+  <div class="col-md-8">
+    <label class="form-label" for="name">Trip name</label>
+    <input id="name" class="form-control" type="text" formControlName="name" />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label" for="length">Length</label>
+    <input id="length" class="form-control" type="text" formControlName="length" />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label" for="start">Start date</label>
+    <input id="start" class="form-control" type="date" formControlName="start" />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label" for="resort">Resort</label>
+    <input id="resort" class="form-control" type="text" formControlName="resort" />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label" for="perPerson">Per person</label>
+    <input id="perPerson" class="form-control" type="text" formControlName="perPerson" />
+  </div>
+
+  <div class="col-12">
+    <label class="form-label" for="image">Image path</label>
+    <input id="image" class="form-control" type="text" formControlName="image" />
+  </div>
+
+  <div class="col-12">
+    <label class="form-label" for="description">Description</label>
+    <textarea
+      id="description"
+      class="form-control"
+      rows="5"
+      formControlName="description"
+    ></textarea>
+  </div>
+
+  <div class="col-12 d-flex justify-content-end">
+    <button class="btn btn-dark px-4" type="submit" [disabled]="busy">
+      @if (busy) {
+        Saving...
+      } @else {
+        {{ submitLabel }}
+      }
+    </button>
+  </div>
+</form>

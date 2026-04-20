@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "start": "node ./bin/www"
+    "start": "node ./bin/www",
+    "seed": "node ./app_api/models/seed.js",
+    "start:admin": "npm --prefix app_admin start",
+    "build:admin": "npm --prefix app_admin run build"
   },
   "dependencies": {
     "cookie-parser": "~1.4.4",

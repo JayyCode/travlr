@@ -1,8 +1,7 @@
 const mongoose = require('mongoose');
 const readline = require('readline');
 
-const host = process.env.DB_HOST || '127.0.0.1';
-const dbURI = `mongodb://${host}/travlr`;
+const dbURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1/travlr';
 
 const connect = () => {
   setTimeout(() => mongoose.connect(dbURI, {}), 1000);
@@ -66,4 +65,5 @@ process.on('SIGTERM', () => {
 connect();
 
 require('./travlr');
+require('./user');
 module.exports = mongoose;

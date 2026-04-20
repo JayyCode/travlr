@@ -1,0 +1,56 @@
+<section class="row justify-content-center">
+  <div class="col-lg-5">
+    <div class="card card-glass border-0 rounded-5 overflow-hidden">
+      <div class="login-hero p-4 p-md-5">
+        <p class="text-uppercase small fw-semibold mb-2">Module 6 Admin Portal</p>
+        <h1 class="display-6 fw-semibold mb-3">
+          {{ registerMode() ? 'Create the first admin account' : 'Sign in to manage trips' }}
+        </h1>
+        <p class="mb-0 text-white-50">
+          Use this SPA to create and update Travlr trips through the Express API.
+        </p>
+      </div>
+
+      <div class="p-4 p-md-5">
+        <form [formGroup]="authForm" (ngSubmit)="submit()" class="d-grid gap-3">
+          @if (registerMode()) {
+            <div>
+              <label class="form-label" for="name">Name</label>
+              <input id="name" class="form-control" type="text" formControlName="name" />
+            </div>
+          }
+
+          <div>
+            <label class="form-label" for="email">Email</label>
+            <input id="email" class="form-control" type="email" formControlName="email" />
+          </div>
+
+          <div>
+            <label class="form-label" for="password">Password</label>
+            <input id="password" class="form-control" type="password" formControlName="password" />
+          </div>
+
+          @if (errorMessage()) {
+            <div class="alert alert-danger mb-0">{{ errorMessage() }}</div>
+          }
+
+          <button class="btn btn-dark btn-lg mt-2" type="submit" [disabled]="submitting()">
+            @if (submitting()) {
+              Working...
+            } @else {
+              {{ registerMode() ? 'Create Account' : 'Login' }}
+            }
+          </button>
+        </form>
+
+        <button class="btn btn-link mt-3 px-0" type="button" (click)="toggleMode()">
+          {{
+            registerMode()
+              ? 'Already have an admin account? Sign in.'
+              : 'Need an admin account? Create one now.'
+          }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

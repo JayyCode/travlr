@@ -1,6 +1,6 @@
 # Requirements
 
-This repository currently contains a Node/Express backend. An Expo frontend is not present in this repo yet; add it in a separate folder (for example `expo/`) and apply the frontend requirements there.
+This repository contains the Travlr Express backend and the Angular admin SPA required for Module 6.
 
 ## Backend (Node/Express)
 - Node.js LTS
@@ -9,22 +9,30 @@ This repository currently contains a Node/Express backend. An Expo frontend is n
 - Environment variables
 - `MONGODB_URI` (required)
 - `PORT` (optional, defaults to app setting)
+- `CLIENT_ORIGIN` (optional, defaults to `http://localhost:4200`)
+- `JWT_SECRET` (recommended before using auth endpoints)
 
 ### Install and Run
 ```bash
 npm install
+npm run seed
 npm start
 ```
 
-## Frontend (Expo)
+### API Prerequisites For Module 6
+- Register an admin user with `POST /api/register`
+- Log in with `POST /api/login` to receive a bearer token
+- Use that bearer token for:
+- `POST /api/trips`
+- `PUT /api/trips/:tripCode`
+
+## Frontend (Angular Admin SPA)
 - Node.js LTS
 - npm
-- Expo CLI via `npx expo`
-- Android Studio (Android) or Xcode (iOS) if you want a local simulator
-- Expo Go app on a device (optional but convenient)
+- Angular CLI dependencies are already defined in `app_admin/package.json`
 
-### Install and Run (inside your Expo app folder)
+### Install and Run
 ```bash
-npm install
-npx expo start
+npm --prefix app_admin install
+npm run start:admin
 ```

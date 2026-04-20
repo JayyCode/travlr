@@ -1,0 +1,8 @@
+.form-control,
+.form-control:focus {
+  border-radius: 0.9rem;
+}
+
+textarea.form-control {
+  resize: vertical;
+}

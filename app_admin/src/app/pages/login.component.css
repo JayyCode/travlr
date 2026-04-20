@@ -1,0 +1,11 @@
+.login-hero {
+  background:
+    linear-gradient(120deg, rgba(8, 145, 178, 0.92), rgba(15, 23, 42, 0.96)),
+    url('/images/reef3.jpg') center/cover;
+  color: white;
+}
+
+.form-control,
+.form-control:focus {
+  border-radius: 0.9rem;
+}

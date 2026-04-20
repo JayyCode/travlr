@@ -12,6 +12,19 @@ var travelRouter = require('./app_server/routes/travel');
 var apiRouter = require('./app_api/routes/index');
 
 var app = express();
+var clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:4200';
+
+app.use(function(req, res, next) {
+  res.header('Access-Control-Allow-Origin', clientOrigin);
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+
+  return next();
+});
 
 app.use(express.static(path.join(__dirname, 'public')));
 

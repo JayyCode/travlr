@@ -1,0 +1,30 @@
+<section class="d-grid gap-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+    <div>
+      <p class="text-uppercase small fw-semibold text-white-50 mb-2">Trip Inventory</p>
+      <h1 class="page-title display-6 fw-semibold mb-1">Manage Travlr Getaways</h1>
+      <p class="text-white-50 mb-0">Review the existing trips, then edit or add packages.</p>
+    </div>
+    <a class="btn btn-light btn-lg" routerLink="/trips/new">Add a new trip</a>
+  </div>
+
+  @if (loading()) {
+    <div class="card card-glass border-0 rounded-5 p-4">Loading trips...</div>
+  } @else if (errorMessage()) {
+    <div class="card card-glass border-0 rounded-5 p-4">
+      <div class="alert alert-danger mb-0">{{ errorMessage() }}</div>
+    </div>
+  } @else {
+    <div class="row g-4">
+      @for (trip of trips(); track trip.code) {
+        <div class="col-md-6 col-xl-4">
+          <app-trip-card
+            [trip]="trip"
+            [deleting]="deletingTripCode() === trip.code"
+            (deleteTrip)="removeTrip($event)"
+          />
+        </div>
+      }
+    </div>
+  }
+</section>
